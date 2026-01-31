@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFix | High-End Mobile & Electronics Repair Startup</title>
+    <meta name="description" content="Premium same-day mobile, laptop, and tablet repairs with certified technicians and 1-year warranty.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --primary: #00f2ff;
+            --primary-dark: #00b8c4;
+            --bg-dark: #0a0c10;
+            --card-bg: #161a22;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(22, 26, 34, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .repair-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--primary);
+        }
+
+        /* Custom Before/After Slider */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        .comparison-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .img-after {
+            width: 50%;
+            z-index: 2;
+            border-right: 3px solid var(--primary);
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: var(--primary);
+            z-index: 3;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+        .slider-handle::after {
+            content: '↔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0,242,255,0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Sticky Header -->
+    <header class="fixed w-full z-50 transition-all duration-300 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-[#00f2ff] rounded-lg flex items-center justify-center">
+                <i class="fas fa-microchip text-black text-xl"></i>
+            </div>
+            <span class="text-xl font-extrabold tracking-tighter">PRO<span class="text-[#00f2ff]">FIX</span></span>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
+            <a href="#home" class="hover:text-[#00f2ff] transition">Home</a>
+            <a href="#repairs" class="hover:text-[#00f2ff] transition">Repairs</a>
+            <a href="#pricing" class="hover:text-[#00f2ff] transition">Pricing</a>
+            <a href="#track" class="hover:text-[#00f2ff] transition">Track Repair</a>
+            <a href="#contact" class="hover:text-[#00f2ff] transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="tel:+123456789" class="p-2 hover:text-[#00f2ff] transition"><i class="fas fa-phone"></i></a>
+                <a href="#" class="p-2 text-green-400 hover:text-green-300 transition"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <a href="#book" class="bg-[#00f2ff] text-black px-5 py-2.5 rounded-full text-sm font-bold btn-glow transition-all">
+                Fix My Device
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 px-6 md:px-12 min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&q=80&w=2000" alt="Repair" class="w-full h-full object-cover opacity-40">
+        </div>
+
+        <div class="relative z-20 max-w-4xl">
+            <span class="inline-block px-4 py-1 rounded-full bg-[#00f2ff]/10 text-[#00f2ff] text-xs font-bold uppercase tracking-widest mb-6">Certified Technicians • Express Service</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                Your Device. <br>
+                <span class="text-gradient">Our Expertise.</span> <br>
+                Fast Repair.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-10 leading-relaxed">
+                Experience premium electronics repair. From shattered screens to complex board repairs, we bring your tech back to life while you wait.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#book" class="bg-[#00f2ff] text-black px-8 py-4 rounded-xl font-bold text-center btn-glow transition-all">
+                    Book Repair Now
+                </a>
+                <a href="#pricing" class="bg-white/5 border border-white/10 hover:bg-white/10 px-8 py-4 rounded-xl font-bold text-center transition-all">
+                    Get Price Estimate
+                </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-bolt text-[#00f2ff] text-xl"></i>
+                    <span class="text-sm font-medium text-gray-300">30-60 Min Repair</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-shield-alt text-[#00f2ff] text-xl"></i>
+                    <span class="text-sm font-medium text-gray-300">1 Year Warranty</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-check-circle text-[#00f2ff] text-xl"></i>
+                    <span class="text-sm font-medium text-gray-300">Original Parts</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-users text-[#00f2ff] text-xl"></i>
+                    <span class="text-sm font-medium text-gray-300">10k+ Customers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="repairs" class="py-24 px-6 md:px-12">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">Precision <span class="text-[#00f2ff]">Services</span></h2>
+            <p class="text-gray-400">Specialized solutions for all your hardware and software needs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Screen Replacement</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Original OLED and LCD displays for all major brands. Done in under 45 minutes.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Starting $59</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Battery Change</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Is your phone dying fast? We swap batteries with high-capacity certified units.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Starting $35</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Water Damage</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Advanced sonic cleaning and board-level repair to revive liquid-damaged tech.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Diag from $20</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Laptop & Tablet</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">MacBooks, Surface, iPads. We handle hinge repair, SSD upgrades, and more.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Starting $79</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-plug"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Charging Port Fix</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Wiggling the cable? Get a solid connection with a brand new charging port assembly.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Starting $29</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="repair-card glass p-8 rounded-3xl group cursor-pointer transition-all hover:border-[#00f2ff]/30">
+                <div class="card-icon w-14 h-14 rounded-2xl bg-[#00f2ff]/10 flex items-center justify-center text-2xl mb-6 transition-all">
+                    <i class="fas fa-unlock-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Software & Unlock</h3>
+                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Stuck on logo? Network locked? We provide professional software flashing and unlocking.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-[#00f2ff] text-xs font-bold uppercase tracking-wider">Fixed Price $25</span>
+                    <span class="text-gray-300 group-hover:text-[#00f2ff] text-sm font-bold">Check Price <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Comparison & Devices Grid -->
+    <section class="py-24 px-6 md:px-12 bg-[#0d1017]">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">See the <span class="text-gradient">Difference</span></h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">Our precision tools and high-quality parts ensure your device feels brand new. No gaps, no glue residue, and perfect touch sensitivity.</p>
+                
+                <div class="comparison-slider" id="slider-container">
+                    <img src="https://images.unsplash.com/photo-1512446816042-444d641267d4?auto=format&fit=crop&q=80&w=1200" alt="Cracked Phone" class="img-before">
+                    <img src="https://images.unsplash.com/photo-1556656793-062ff98782a7?auto=format&fit=crop&q=80&w=1200" alt="Fixed Phone" class="img-after" id="after-img">
+                    <div class="slider-handle" id="slider-handle"></div>
+                </div>
+                <p class="mt-4 text-center text-sm text-gray-500 italic">Drag the slider to compare</p>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold mb-8">Brands We Master</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fab fa-apple text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">iPhone</span>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fas fa-mobile text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">Samsung</span>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fas fa-laptop-code text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">MacBook</span>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fas fa-tablet-alt text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">Google</span>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fas fa-robot text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">Xiaomi</span>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex flex-col items-center justify-center hover:bg-[#00f2ff]/5 transition-colors group">
+                        <i class="fas fa-ellipsis-h text-3xl mb-3 group-hover:text-[#00f2ff]"></i>
+                        <span class="font-bold">Others</span>
+                    </div>
+                </div>
+                <div class="mt-12 glass p-8 rounded-3xl border-l-4 border-[#00f2ff]">
+                    <h4 class="font-bold mb-2">Instant Pricing?</h4>
+                    <p class="text-sm text-gray-400 mb-4">We believe in total transparency. Use our calculator to see the cost for your specific model.</p>
+                    <a href="#" class="text-[#00f2ff] font-bold text-sm">View Full Price List <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book" class="py-24 px-6 md:px-12 bg-black relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#00f2ff]/5 blur-3xl rounded-full"></div>
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-[40px] relative z-10 border border-white/10">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Book a <span class="text-gradient">Fix</span></h2>
+                <p class="text-gray-400">Takes 60 seconds. We'll call you back with a quote in 10 minutes.</p>
+            </div>
+
+            <form id="repairForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-300">Your Name</label>
+                        <input type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:border-[#00f2ff] focus:outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-300">Phone Number</label>
+                        <input type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:border-[#00f2ff] focus:outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-300">Device Type</label>
+                        <select class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:border-[#00f2ff] focus:outline-none appearance-none transition-all">
+                            <option class="bg-[#161a22]">iPhone / iOS</option>
+                            <option class="bg-[#161a22]">Android Phone</option>
+                            <option class="bg-[#161a22]">MacBook / Laptop</option>
+                            <option class="bg-[#161a22]">Tablet / iPad</option>
+                            <option class="bg-[#161a22]">Other Electronics</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-300">Issue Description</label>
+                        <input type="text" placeholder="Cracked screen, no power..." class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:border-[#00f2ff] focus:outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="bg-[#00f2ff]/5 p-4 rounded-xl border border-[#00f2ff]/20 flex items-center gap-4">
+                    <i class="fas fa-clock text-[#00f2ff]"></i>
+                    <p class="text-xs text-[#00f2ff]/80 font-medium">Average response time for new bookings: <strong>8 minutes</strong> during business hours.</p>
+                </div>
+
+                <button type="submit" class="w-full bg-[#00f2ff] text-black font-bold py-5 rounded-2xl btn-glow transition-all text-lg shadow-lg">
+                    Send Repair Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-24 px-6 md:px-12 bg-[#0d1017]">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+                <h2 class="text-3xl font-bold mb-4">Trusted by <span class="text-gradient">Thousands</span></h2>
+                <div class="flex items-center gap-2">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm font-bold">4.9/5 Average Rating</span>
+                </div>
+            </div>
+            <a href="#" class="text-sm font-bold border-b border-[#00f2ff] pb-1 hover:text-[#00f2ff] transition">Read all 1,200+ reviews</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-3xl relative">
+                <i class="fas fa-quote-right absolute top-8 right-8 text-white/5 text-4xl"></i>
+                <p class="text-gray-300 mb-6 italic">"Fixed my iPhone 13 Pro Max screen in 30 minutes. Looks exactly like the original. Highly recommend!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#00f2ff] to-blue-500"></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Sarah Jenkins</h4>
+                        <p class="text-xs text-gray-500">iPhone 13 Repair</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass p-8 rounded-3xl relative">
+                <i class="fas fa-quote-right absolute top-8 right-8 text-white/5 text-4xl"></i>
+                <p class="text-gray-300 mb-6 italic">"The only shop that could fix my water-damaged MacBook. Very transparent pricing and honest staff."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500"></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Mark Thompson</h4>
+                        <p class="text-xs text-gray-500">MacBook Air Repair</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass p-8 rounded-3xl relative">
+                <i class="fas fa-quote-right absolute top-8 right-8 text-white/5 text-4xl"></i>
+                <p class="text-gray-300 mb-6 italic">"Friendly, fast, and fair. Had my battery replaced while I grabbed a coffee next door. 5 stars!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-green-400 to-[#00f2ff]"></div>
+                    <div>
+                        <h4 class="font-bold text-sm">David Chen</h4>
+                        <p class="text-xs text-gray-500">Samsung S22 Ultra Repair</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Contact -->
+    <section id="contact" class="py-24 px-6 md:px-12 flex flex-col lg:flex-row gap-12">
+        <div class="flex-1 space-y-8">
+            <h2 class="text-4xl font-bold">Visit the <br><span class="text-gradient">Studio</span></h2>
+            <div class="space-y-6">
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-[#00f2ff]">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Main Location</h4>
+                        <p class="text-gray-400 text-sm">123 Tech Avenue, Downtown Silicon Valley, CA</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-[#00f2ff]">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Opening Hours</h4>
+                        <p class="text-gray-400 text-sm">Mon - Fri: 09:00 - 20:00</p>
+                        <p class="text-gray-400 text-sm">Sat - Sun: 10:00 - 18:00</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-[#00f2ff]">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Support</h4>
+                        <p class="text-gray-400 text-sm">hello@profix-studio.com</p>
+                        <p class="text-gray-400 text-sm">+1 (234) 567-890</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 pt-6">
+                <a href="#" class="flex-1 bg-white/5 hover:bg-white/10 p-4 rounded-xl flex items-center justify-center gap-3 font-bold transition">
+                    <i class="fab fa-whatsapp text-green-400 text-xl"></i> WhatsApp
+                </a>
+                <a href="#" class="flex-1 bg-white/5 hover:bg-white/10 p-4 rounded-xl flex items-center justify-center gap-3 font-bold transition">
+                    <i class="fas fa-directions text-blue-400 text-xl"></i> Directions
+                </a>
+            </div>
+        </div>
+
+        <div class="flex-1 min-h-[400px] rounded-[40px] overflow-hidden glass relative">
+            <div class="absolute inset-0 bg-[#161a22] flex items-center justify-center">
+                <div class="text-center">
+                    <i class="fas fa-map-marked-alt text-6xl text-gray-700 mb-4"></i>
+                    <p class="text-gray-500 font-medium">Map Interface Loading...</p>
+                    <div class="w-8 h-8 rounded-full border-2 border-t-[#00f2ff] border-gray-700 animate-spin mx-auto mt-4"></div>
+                </div>
+                <!-- In a real app, embed Google Map iframe here -->
+            </div>
+            <div class="absolute bottom-6 left-6 right-6 p-4 glass rounded-2xl flex items-center justify-between border border-[#00f2ff]/20">
+                <span class="text-sm font-bold"><i class="fas fa-check-circle text-green-400 mr-2"></i> Open Now</span>
+                <span class="text-xs text-gray-400">Busy: 15 min wait time</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-12 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-[#00f2ff] rounded flex items-center justify-center">
+                    <i class="fas fa-microchip text-black text-sm"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tighter">PRO<span class="text-[#00f2ff]">FIX</span></span>
+            </div>
+            <div class="flex gap-8 text-gray-500 text-sm">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+                <a href="#" class="hover:text-white">Warranty Info</a>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-[#00f2ff] hover:text-black transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-[#00f2ff] hover:text-black transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-[#00f2ff] hover:text-black transition"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs">
+            © 2024 ProFix Repair Studio. Fast Repairs. Honest Prices. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Fixed Floating WhatsApp Mobile -->
+    <a href="#" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg z-[100] sm:hidden animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Before/After Slider Logic
+        const sliderContainer = document.getElementById('slider-container');
+        const afterImg = document.getElementById('after-img');
+        const sliderHandle = document.getElementById('slider-handle');
+
+        const slide = (e) => {
+            const rect = sliderContainer.getBoundingClientRect();
+            let x = (e.clientX || e.touches[0].clientX) - rect.left;
+            
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            
+            const percent = (x / rect.width) * 100;
+            afterImg.style.width = percent + "%";
+            sliderHandle.style.left = percent + "%";
+        };
+
+        sliderContainer.addEventListener('mousemove', slide);
+        sliderContainer.addEventListener('touchmove', slide);
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'bg-black/95');
+                header.classList.remove('py-4', 'glass');
+            } else {
+                header.classList.add('py-4', 'glass');
+                header.classList.remove('py-2', 'bg-black/95');
+            }
+        });
+
+        // Form Submission Simulation
+        document.getElementById('repairForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-circle-notch animate-spin"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Request Sent! We will call you.';
+                btn.classList.replace('bg-[#00f2ff]', 'bg-green-500');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-500', 'bg-[#00f2ff]');
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 4000);
+            }, 1500);
+        });
+
+        // Smooth reveal on scroll (Basic implementation)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.repair-card, .glass').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
